@@ -1,0 +1,46 @@
+{
+  "name": "magpie-codex-history-fix",
+  "version": "0.1.0",
+  "description": "Fix slow Codex history and model loading when Codex runs on magpie",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pz0120/magpie-codex-history-fix.git"
+  },
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "hooks.mjs",
+    "lib",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-tools",
+    "codex",
+    "history",
+    "mcp"
+  ],
+  "engines": {
+    "magpie": ">=0.1.3427"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "magpie": {
+    "name": "Codex 历史修复",
+    "summary": {
+      "zh": "修复 Codex 使用 magpie 时历史对话和模型加载卡住的问题",
+      "en": "Fix slow Codex history and model loading when Codex runs on magpie"
+    },
+    "hooks": "./hooks.mjs",
+    "options": {
+      "autoFix": true,
+      "restoreOnce": false,
+      "codexHome": "",
+      "_help": "autoFix=true 自动修复；restoreOnce=true 恢复一次。恢复时建议同时设置 autoFix=false；重新开启自动修复需先设 false 保存，再设 true。"
+    }
+  }
+}
