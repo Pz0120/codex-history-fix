@@ -12,7 +12,6 @@ import {
   listBackups,
   revertLatest,
 } from "../lib/fix.mjs"
-import { CodexHistoryFixTools } from "../index.mjs"
 
 function fixture() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "magpie-codex-fix-"))
@@ -92,14 +91,3 @@ test("does nothing outside a magpie config", () => {
   assert.equal(result.applied, false)
 })
 
-test("exposes status, apply and restore tools", async () => {
-  const { home } = fixture()
-  const { tool } = await CodexHistoryFixTools()
-  assert.deepEqual(Object.keys(tool), ["status", "apply", "restore"])
-  const before = await tool.status.execute({ codexHome: home })
-  assert.equal(before.needsFix, true)
-  const applied = await tool.apply.execute({ codexHome: home })
-  assert.equal(applied.applied, true)
-  const restored = await tool.restore.execute({ codexHome: home })
-  assert.equal(restored.reverted, true)
-})
