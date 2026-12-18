@@ -44,15 +44,12 @@ magpie plugin add ./codex-history-fix
 
 恢复后要重新开启自动修复：先保存 `autoFix: false`，再保存 `autoFix: true`。
 
-## 发布到 magpie
-
-**Discover → Unofficial**：GitHub 仓库加 topic `magpie-plugin`，magpie 会自动收录，通常 10 分钟内出现。
-
-**官方社区列表**：向 `magpie-community/plugins` 提交 PR，在 `registry.json` 增加条目，包名使用 `@magpie-community/gateway-codex-history-fix`，`kind: "middleware"`。
-
 ## 说明
 
 - 不读取、保存或上传任何密钥。
 - 只修改 Codex `config.toml` 中列出的键，不修改会话文件。
 - 需要 magpie 支持 `magpie.hooks`。
-- 非 OpenAI / magpie 官方项目，MIT License。
+
+## 许可证
+
+MIT
